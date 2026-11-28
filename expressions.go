@@ -33,7 +33,8 @@ type ExprEnvDevice struct {
 type ExprEnvLastScanned struct {
 	// Traits holds what the reader identified about the scanned object, such
 	// as a toy-to-life figure, by key. A key the token does not have reads as
-	// nil.
+	// nil. An expression can only insert a string, bool, int, int64 or float64
+	// trait into an argument; any other type is an error there.
 	Traits map[string]any `expr:"traits" json:"traits,omitempty"`
 	ID     string         `expr:"id" json:"id"`
 	Value  string         `expr:"value" json:"value"`
@@ -53,7 +54,8 @@ type ExprEnvActiveMedia struct {
 type ExprEnvScanned struct {
 	// Traits holds what the reader identified about the scanned object, such
 	// as a toy-to-life figure, by key. A key the token does not have reads as
-	// nil.
+	// nil. An expression can only insert a string, bool, int, int64 or float64
+	// trait into an argument; any other type is an error there.
 	Traits map[string]any `expr:"traits" json:"traits,omitempty"`
 	ID     string         `expr:"id" json:"id"`
 	Value  string         `expr:"value" json:"value"`
