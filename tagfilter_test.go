@@ -69,6 +69,16 @@ func TestNormalizeTag(t *testing.T) {
 			input: "V. Gabriel",
 			want:  "v-gabriel",
 		},
+		{
+			name:  "plus spelled out",
+			input: "esrb:E10+",
+			want:  "esrb:e10plus",
+		},
+		{
+			name:  "plus inside a value",
+			input: "MA15+",
+			want:  "ma15plus",
+		},
 	}
 
 	for _, tt := range tests {
@@ -96,6 +106,13 @@ func TestParseTagFilters_Operators(t *testing.T) {
 			input: "region:usa",
 			want: []TagFilter{
 				{Type: "region", Value: "usa", Operator: TagOperatorAND},
+			},
+		},
+		{
+			name:  "AND operator with a plus in the value",
+			input: "+agerating:ESRB:E10+",
+			want: []TagFilter{
+				{Type: "agerating", Value: "esrb:e10plus", Operator: TagOperatorAND},
 			},
 		},
 		{
