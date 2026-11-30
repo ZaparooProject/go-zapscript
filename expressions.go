@@ -31,9 +31,14 @@ type ExprEnvDevice struct {
 }
 
 type ExprEnvLastScanned struct {
-	ID    string `expr:"id" json:"id"`
-	Value string `expr:"value" json:"value"`
-	Data  string `expr:"data" json:"data"`
+	// Traits holds what the reader identified about the scanned object, such
+	// as a toy-to-life figure, by key. A key the token does not have reads as
+	// nil. An expression can only insert a string, bool, int, int64 or float64
+	// trait into an argument; any other type is an error there.
+	Traits map[string]any `expr:"traits" json:"traits,omitempty"`
+	ID     string         `expr:"id" json:"id"`
+	Value  string         `expr:"value" json:"value"`
+	Data   string         `expr:"data" json:"data"`
 }
 
 //nolint:tagliatelle // JSON uses snake_case to match expression env naming
@@ -47,9 +52,14 @@ type ExprEnvActiveMedia struct {
 
 // ExprEnvScanned represents the token currently being processed.
 type ExprEnvScanned struct {
-	ID    string `expr:"id" json:"id"`
-	Value string `expr:"value" json:"value"`
-	Data  string `expr:"data" json:"data"`
+	// Traits holds what the reader identified about the scanned object, such
+	// as a toy-to-life figure, by key. A key the token does not have reads as
+	// nil. An expression can only insert a string, bool, int, int64 or float64
+	// trait into an argument; any other type is an error there.
+	Traits map[string]any `expr:"traits" json:"traits,omitempty"`
+	ID     string         `expr:"id" json:"id"`
+	Value  string         `expr:"value" json:"value"`
+	Data   string         `expr:"data" json:"data"`
 }
 
 // ExprEnvLaunching represents the media about to launch.
