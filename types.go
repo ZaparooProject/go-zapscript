@@ -57,6 +57,8 @@ const (
 	KeyCountdown      Key = "countdown"
 	KeyStart          Key = "start"
 	KeyCredits        Key = "credits"
+	KeySpeed          Key = "speed"
+	KeyPlayer         Key = "player"
 )
 
 // Playtime extension amounts for the playtime.extend command.
@@ -79,6 +81,14 @@ const (
 const (
 	// ModeShuffle randomizes playlist order.
 	ModeShuffle = "shuffle"
+)
+
+// Player values for the player advanced argument. Any other value is a
+// player number, starting at 1.
+const (
+	// PlayerVirtual sends input from a separate virtual device instead of
+	// pressing buttons as a player that is already connected.
+	PlayerVirtual = "virtual"
 )
 
 // Repeat values for the repeat advanced argument.
@@ -231,6 +241,15 @@ type MisterScriptArgs struct {
 	// LaunchOriginID sets LAUNCH_ORIGIN_ID in the script's environment. It is
 	// left unset when empty.
 	LaunchOriginID string `advarg:"launch_origin_id"`
+}
+
+// InputGamepadArgs contains advanced arguments for the input.gamepad command.
+type InputGamepadArgs struct {
+	GlobalArgs
+	// Speed is the delay between buttons in the sequence.
+	Speed string `advarg:"speed"`
+	// Player is the player the buttons are pressed as, or PlayerVirtual.
+	Player string `advarg:"player"`
 }
 
 // PlaytimeExtendArgs contains advanced arguments for the playtime.extend
