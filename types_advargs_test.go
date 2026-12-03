@@ -80,3 +80,10 @@ func requireAdvargField(t *testing.T, typ reflect.Type, tag string) {
 	}
 	t.Fatalf("%s missing advarg field %q", typ.Name(), tag)
 }
+
+func TestInputGamepadAdvargFields(t *testing.T) {
+	t.Parallel()
+
+	requireAdvargField(t, reflect.TypeOf(InputGamepadArgs{}), string(KeySpeed))
+	requireAdvargField(t, reflect.TypeOf(InputGamepadArgs{}), string(KeyPlayer))
+}
