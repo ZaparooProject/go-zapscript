@@ -79,6 +79,16 @@ func TestNormalizeTag(t *testing.T) {
 			input: "MA15+",
 			want:  "ma15plus",
 		},
+		{
+			name:  "plus only",
+			input: "+",
+			want:  "plus",
+		},
+		{
+			name:  "several plus signs",
+			input: "C++ + Go",
+			want:  "cplusplus-plus-go",
+		},
 	}
 
 	for _, tt := range tests {
@@ -113,6 +123,21 @@ func TestParseTagFilters_Operators(t *testing.T) {
 			input: "+agerating:ESRB:E10+",
 			want: []TagFilter{
 				{Type: "agerating", Value: "esrb:e10plus", Operator: TagOperatorAND},
+			},
+		},
+		{
+			name:  "plus-only value after an operator",
+			input: "-search:+",
+			want: []TagFilter{
+				{Type: "search", Value: "plus", Operator: TagOperatorNOT},
+			},
+		},
+		{
+			name:  "leading and internal plus in a value",
+			input: "~agerating:jv:+12,~agerating:acb:R18+",
+			want: []TagFilter{
+				{Type: "agerating", Value: "jv:plus12", Operator: TagOperatorOR},
+				{Type: "agerating", Value: "acb:r18plus", Operator: TagOperatorOR},
 			},
 		},
 		{
