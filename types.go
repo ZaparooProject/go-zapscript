@@ -59,6 +59,7 @@ const (
 	KeyCredits        Key = "credits"
 	KeySpeed          Key = "speed"
 	KeyPlayer         Key = "player"
+	KeyLaunches       Key = "launches"
 )
 
 // Playtime extension amounts for the playtime.extend command.
@@ -260,4 +261,8 @@ type PlaytimeExtendArgs struct {
 	// the profile command takes. It names who permits the grant, not who
 	// receives it.
 	Profile string `advarg:"profile"`
+	// Launches is a whole number of launches to add to today's launch
+	// allowance. With it the time amount is optional, so a card can grant
+	// launches, time, or both.
+	Launches string `advarg:"launches"`
 }

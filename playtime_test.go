@@ -23,8 +23,9 @@ import (
 	"github.com/google/go-cmp/cmp"
 )
 
-// TestParsePlaytimeExtend covers both amount forms the command accepts, plus
-// the argument combinations a written card is likely to carry.
+// TestParsePlaytimeExtend covers both amount forms the command accepts, a
+// launch grant with and without one, and the argument combinations a written
+// card is likely to carry.
 func TestParsePlaytimeExtend(t *testing.T) {
 	t.Parallel()
 
@@ -68,6 +69,38 @@ func TestParsePlaytimeExtend(t *testing.T) {
 						Name:    zapscript.ZapScriptCmdPlaytimeExtend,
 						Args:    []string{zapscript.PlaytimeExtendToday},
 						AdvArgs: zapscript.NewAdvArgs(map[string]string{"profile": "abc123"}),
+					},
+				},
+			},
+		},
+		{
+			// A launch grant needs no time amount.
+			name:  "launches without an amount",
+			input: `**playtime.extend?launches=2&profile=abc123`,
+			want: zapscript.Script{
+				Cmds: []zapscript.Command{
+					{
+						Name: zapscript.ZapScriptCmdPlaytimeExtend,
+						AdvArgs: zapscript.NewAdvArgs(map[string]string{
+							"launches": "2",
+							"profile":  "abc123",
+						}),
+					},
+				},
+			},
+		},
+		{
+			name:  "launches with a duration amount",
+			input: `**playtime.extend:15m?launches=1&profile=abc123`,
+			want: zapscript.Script{
+				Cmds: []zapscript.Command{
+					{
+						Name: zapscript.ZapScriptCmdPlaytimeExtend,
+						Args: []string{"15m"},
+						AdvArgs: zapscript.NewAdvArgs(map[string]string{
+							"launches": "1",
+							"profile":  "abc123",
+						}),
 					},
 				},
 			},
@@ -117,6 +150,8 @@ func TestPlaytimeExtendRoundTrip(t *testing.T) {
 		`**playtime.extend:15m?profile=abc123`,
 		`**playtime.extend:1h30m?profile=abc123`,
 		`**playtime.extend:today?profile=abc123`,
+		`**playtime.extend?launches=2&profile=abc123`,
+		`**playtime.extend:15m?launches=1&profile=abc123`,
 	}
 
 	for _, input := range inputs {
@@ -159,6 +194,14 @@ func TestPlaytimeExtendArgsContract(t *testing.T) {
 	}
 	if got, want := profile.Tag.Get("advarg"), string(zapscript.KeyProfile); got != want {
 		t.Errorf("Profile advarg tag = %q, want %q", got, want)
+	}
+
+	launches, ok := argsType.FieldByName("Launches")
+	if !ok {
+		t.Fatal("PlaytimeExtendArgs.Launches is missing")
+	}
+	if got, want := launches.Tag.Get("advarg"), string(zapscript.KeyLaunches); got != want {
+		t.Errorf("Launches advarg tag = %q, want %q", got, want)
 	}
 
 	// GlobalArgs has to stay embedded or the global when argument silently
