@@ -79,6 +79,16 @@ type ExprEnvHook struct {
 	FirstBootStart bool   `expr:"first_boot_start" json:"first_boot_start"`
 }
 
+// ExprEnvClient is the API client a client hook runs for. Name and Version
+// come from the product the client reported when it connected, such as
+// "Zaparoo-Frontend" and "1.4.0", and are empty when it reported none. Local
+// is true when the client is on the same device.
+type ExprEnvClient struct {
+	Name    string `expr:"name" json:"name"`
+	Version string `expr:"version" json:"version"`
+	Local   bool   `expr:"local" json:"local"`
+}
+
 //nolint:tagliatelle // JSON uses snake_case to match expression env naming
 type ArgExprEnv struct {
 	// Memory holds the scanned card's memory values by key. A key the card
@@ -93,6 +103,7 @@ type ArgExprEnv struct {
 	Version     string             `expr:"version" json:"version"`
 	ScanMode    string             `expr:"scan_mode" json:"scan_mode"`
 	Hook        ExprEnvHook        `expr:"hook" json:"hook,omitempty"`
+	Client      ExprEnvClient      `expr:"client" json:"client,omitempty"`
 	// Now is the current Unix time in seconds, from the device clock.
 	Now          int64 `expr:"now" json:"now"`
 	MediaPlaying bool  `expr:"media_playing" json:"media_playing"`
